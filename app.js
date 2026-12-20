@@ -31,6 +31,7 @@ async function loadProjects() {
   const box = document.getElementById('projects-list');
   try {
     const res = await fetch(`https://github.com{USER}/${REPO}/contents/projects`);
+    if (!res.ok) throw new Error();
     const files = await res.json();
     box.innerHTML = files.map(f => `
       <div class="item-card">
@@ -48,6 +49,7 @@ async function loadNotes() {
   const box = document.getElementById('notes-list');
   try {
     const res = await fetch(`https://github.com{USER}/${REPO}/contents/notes`);
+    if (!res.ok) throw new Error();
     const files = await res.json();
     box.innerHTML = '';
     files.forEach(f => {
@@ -84,6 +86,7 @@ async function loadRepos() {
   const box = document.getElementById('github-repos');
   try {
     const res = await fetch(`https://github.com{USER}/repos?sort=updated&per_page=15`);
+    if (!res.ok) throw new Error();
     const repos = await res.json();
     box.innerHTML = repos.filter(r => !r.fork).map(r => `
       <div class="item-card">
