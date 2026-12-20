@@ -1,6 +1,12 @@
 var USER = 'riaannn';
 var REPO = 'folio';
 var API = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbQ==');
+var WEB = atob('aHR0cHM6Ly9naXRodWIuY29t');
+var AVATAR = atob('aHR0cHM6Ly9hdmF0YXJzLmdpdGh1YnVzZXJjb250ZW50LmNvbS91Lzg5NjA1ODEyP3Y9NA==');
+
+// Set avatar & profile link safely
+document.getElementById('profile-avatar').src = AVATAR;
+document.getElementById('github-link').href = WEB + '/' + USER;
 
 // 1. Live Clock
 function updateClock() {
@@ -26,28 +32,67 @@ document.querySelectorAll('.nav-link').forEach(function(link) {
     var target = link.dataset.target;
     document.getElementById(target).classList.add('active');
     if (target === 'notes') closeNote();
+    if (target === 'projects') closeProject();
   });
 });
 
-// 3. Auto-fetch files from /projects folder
+// 3. Auto-fetch text from /about folder
+async function loadAbout() {
+  var body = document.getElementById('about-body');
+  try {
+    var res = await fetch(API + '/repos/' + USER + '/' + REPO + '/contents/about');
+    if (!res.ok) throw new Error();
+    var files = await res.json();
+    if (!files.length) throw new Error();
+    var textRes = await fetch(files[0].download_url);
+    body.textContent = await textRes.text();
+  } catch (e) {
+    body.innerHTML = '<p class="empty-state">add a .txt file inside an /about folder in your repo to display text here.</p>';
+  }
+}
+
+// 4. Auto-fetch files from /projects folder
 async function loadProjects() {
   var box = document.getElementById('projects-list');
   try {
     var res = await fetch(API + '/repos/' + USER + '/' + REPO + '/contents/projects');
     if (!res.ok) throw new Error();
     var files = await res.json();
-    box.innerHTML = files.map(function(f) {
-      return '<div class="item-card">' +
-        '<h3><a href="' + f.html_url + '" target="_blank">' + f.name + '</a></h3>' +
-        '<div class="item-meta">projects/' + f.name + '</div>' +
-      '</div>';
-    }).join('');
+    box.innerHTML = '';
+    files.forEach(function(f) {
+      var title = f.name.replace(/\.[^/.]+$/, '');
+      var card = document.createElement('div');
+      card.className = 'item-card clickable';
+      card.innerHTML = '<h3>' + title + '</h3><div class="item-meta">projects/' + f.name + '</div>';
+      card.onclick = function() { openProject(f.name, title, f.html_url); };
+      box.appendChild(card);
+    });
   } catch (e) {
     box.innerHTML = '<p class="empty-state">could not load projects.</p>';
   }
 }
 
-// 4. Auto-fetch files from /notes folder
+function openProject(fileName, title, githubUrl) {
+  document.getElementById('projects-list-view').style.display = 'none';
+  document.getElementById('project-reader').style.display = 'block';
+  document.getElementById('project-title').textContent = title;
+  document.getElementById('project-github-btn').href = githubUrl;
+
+  var demoBox = document.getElementById('caesar-demo-box');
+  if (fileName.toLowerCase().indexOf('caesar') !== -1) {
+    demoBox.style.display = 'block';
+  } else {
+    demoBox.style.display = 'none';
+  }
+}
+
+function closeProject() {
+  document.getElementById('projects-list-view').style.display = 'block';
+  document.getElementById('project-reader').style.display = 'none';
+}
+document.getElementById('close-project').onclick = closeProject;
+
+// 5. Auto-fetch files from /notes folder
 async function loadNotes() {
   var box = document.getElementById('notes-list');
   try {
@@ -84,12 +129,16 @@ function closeNote() {
 }
 document.getElementById('close-note').onclick = closeNote;
 
-// 5. Interactive Caesar Cipher (Encrypt, Decrypt, Brute Force)
+// 6. Interactive Caesar Cipher
 function shiftText(str, shift) {
   return str.split('').map(function(ch) {
     var code = ch.charCodeAt(0);
-    if (code >= 97 && code <= 122) return String.fromCharCode((((code - 97 + shift) % 26) + 26) % 26 + 97);
-    if (code >= 65 && code <= 90) return String.fromCharCode((((code - 65 + shift) % 26) + 26) % 26 + 65);
+    if (code >= 97 && code <= 122) {
+      return String.fromCharCode((((code - 97 + shift) % 26) + 26) % 26 + 97);
+    }
+    if (code >= 65 && code <= 90) {
+      return String.fromCharCode((((code - 65 + shift) % 26) + 26) % 26 + 65);
+    }
     return ch;
   }).join('');
 }
@@ -97,7 +146,8 @@ function shiftText(str, shift) {
 function runBrowserCipher() {
   var text = document.getElementById('cipher-input').value;
   var mode = document.getElementById('cipher-mode').value;
-  var key = parseInt(document.getElementById('cipher-key').value, 10) || 1;
+  var keyInput = parseInt(document.getElementById('cipher-key').value, 10);
+  var key = isNaN(keyInput) ? 1 : keyInput;
   var out = document.getElementById('cipher-output');
 
   if (!text) {
@@ -117,7 +167,8 @@ function runBrowserCipher() {
   }
 }
 
-document.getElementById('run-cipher-btn').onclick = runBrowserCipher;
+document.getElementById('run-cipher-btn').addEventListener('click', runBrowserCipher);
 
+loadAbout();
 loadProjects();
 loadNotes();
