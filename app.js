@@ -84,25 +84,40 @@ function closeNote() {
 }
 document.getElementById('close-note').onclick = closeNote;
 
-// 5. Auto-fetch public GitHub repos
-async function loadRepos() {
-  var box = document.getElementById('github-repos');
-  try {
-    var res = await fetch(API + '/users/' + USER + '/repos?sort=updated&per_page=15');
-    if (!res.ok) throw new Error();
-    var repos = await res.json();
-    box.innerHTML = repos.filter(function(r) { return !r.fork; }).map(function(r) {
-      return '<div class="item-card">' +
-        '<h3><a href="' + r.html_url + '" target="_blank">' + r.name + '</a></h3>' +
-        '<p>' + (r.description || 'no description.') + '</p>' +
-        '<div class="item-meta">' + (r.language || 'code').toLowerCase() + '</div>' +
-      '</div>';
-    }).join('');
-  } catch (e) {
-    box.innerHTML = '<p class="empty-state">could not load repos.</p>';
+// 5. Interactive Caesar Cipher (Encrypt, Decrypt, Brute Force)
+function shiftText(str, shift) {
+  return str.split('').map(function(ch) {
+    var code = ch.charCodeAt(0);
+    if (code >= 97 && code <= 122) return String.fromCharCode((((code - 97 + shift) % 26) + 26) % 26 + 97);
+    if (code >= 65 && code <= 90) return String.fromCharCode((((code - 65 + shift) % 26) + 26) % 26 + 65);
+    return ch;
+  }).join('');
+}
+
+function runBrowserCipher() {
+  var text = document.getElementById('cipher-input').value;
+  var mode = document.getElementById('cipher-mode').value;
+  var key = parseInt(document.getElementById('cipher-key').value, 10) || 1;
+  var out = document.getElementById('cipher-output');
+
+  if (!text) {
+    out.textContent = 'please enter a message first.';
+    return;
+  }
+  if (mode === 'encrypt') {
+    out.textContent = shiftText(text, key);
+  } else if (mode === 'decrypt') {
+    out.textContent = shiftText(text, -key);
+  } else {
+    var lines = [];
+    for (var k = 1; k <= 25; k++) {
+      lines.push('Key ' + k + ': ' + shiftText(text, -k));
+    }
+    out.textContent = lines.join('\n');
   }
 }
 
+document.getElementById('run-cipher-btn').onclick = runBrowserCipher;
+
 loadProjects();
 loadNotes();
-loadRepos();
