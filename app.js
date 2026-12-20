@@ -1,5 +1,6 @@
 const USER = 'riaannn';
 const REPO = 'folio';
+const API = 'https://' + 'https://github.com';
 
 // 1. Live Clock
 function updateClock() {
@@ -30,7 +31,7 @@ document.querySelectorAll('.nav-link').forEach(link => {
 async function loadProjects() {
   const box = document.getElementById('projects-list');
   try {
-    const res = await fetch(`https://github.com{USER}/${REPO}/contents/projects`);
+    const res = await fetch(`${API}/repos/${USER}/${REPO}/contents/projects`);
     if (!res.ok) throw new Error();
     const files = await res.json();
     box.innerHTML = files.map(f => `
@@ -48,7 +49,7 @@ async function loadProjects() {
 async function loadNotes() {
   const box = document.getElementById('notes-list');
   try {
-    const res = await fetch(`https://github.com{USER}/${REPO}/contents/notes`);
+    const res = await fetch(`${API}/repos/${USER}/${REPO}/contents/notes`);
     if (!res.ok) throw new Error();
     const files = await res.json();
     box.innerHTML = '';
@@ -85,7 +86,7 @@ document.getElementById('close-note').onclick = closeNote;
 async function loadRepos() {
   const box = document.getElementById('github-repos');
   try {
-    const res = await fetch(`https://github.com{USER}/repos?sort=updated&per_page=15`);
+    const res = await fetch(`${API}/users/${USER}/repos?sort=updated&per_page=15`);
     if (!res.ok) throw new Error();
     const repos = await res.json();
     box.innerHTML = repos.filter(r => !r.fork).map(r => `
