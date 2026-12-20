@@ -1,6 +1,6 @@
 about Caesar Cipher
 
-this was a project made for the 2026 AP CSP FRQ, which aided me in getting a 4 on the exam
+this was a project made for the 2026 AP CSP FRQ, which aided me in getting a 4 on the exam sophomore year
 
 How does it work?
 
