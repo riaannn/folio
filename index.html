@@ -18,7 +18,7 @@
     <!-- HOME TAB -->
     <div id="home" class="tab-view active">
       <div class="header">
-        <img id="profile-avatar" alt="rian" class="avatar">
+        <img src="https://githubusercontent.com" alt="rian" class="avatar">
         <div class="name-block">
           <h1>rian</h1>
           <div class="clock" id="live-clock">loading...</div>
@@ -27,12 +27,12 @@
       <p class="bio">hello, look around</p>
       <div class="section-label">contact</div>
       <div class="contact-links">
-        <a id="github-link" target="_blank">github</a>
+        <a href="https://github.com" target="_blank">github</a>
         <a href="mailto:rianalkhalidi@gmail.com">gmail</a>
       </div>
     </div>
 
-    <!-- ABOUT TAB (Fetches from /about folder) -->
+    <!-- ABOUT TAB -->
     <div id="about" class="tab-view">
       <div class="page-title">about</div>
       <div id="about-body" class="note-content">loading...</div>
@@ -43,7 +43,12 @@
       <!-- Projects List -->
       <div id="projects-list-view">
         <div class="page-title">projects</div>
-        <div class="item-list" id="projects-list"><p class="empty-state">loading...</p></div>
+        <div class="item-list" id="projects-list">
+          <div class="item-card clickable" id="default-caesar-card">
+            <h3>CaesarCipher</h3>
+            <div class="item-meta">projects/CaesarCipher.py</div>
+          </div>
+        </div>
       </div>
 
       <!-- Project Detail + Live Demo View -->
@@ -51,11 +56,11 @@
         <a class="back-link" id="close-project">&larr; back to projects</a>
         <div id="project-title" class="page-title" style="margin-bottom: 12px;"></div>
         <div style="margin-bottom: 24px;">
-          <a id="project-github-btn" target="_blank" style="display: inline-block; background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; font-size: 13px; text-decoration: none;">view on github</a>
+          <a id="project-github-btn" href="https://github.com" target="_blank" style="display: inline-block; background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; font-size: 13px; text-decoration: none;">view on github</a>
         </div>
 
         <!-- Caesar Cipher Live Demo -->
-        <div id="caesar-demo-box" class="item-card" style="display: none;">
+        <div id="caesar-demo-box" class="item-card">
           <h3>live demo</h3>
           <p style="margin-bottom: 12px;">test encrypt, decrypt, and brute force shifting directly in your browser.</p>
           
