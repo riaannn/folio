@@ -18,7 +18,7 @@
     <!-- HOME TAB -->
     <div id="home" class="tab-view active">
       <div class="header">
-        <img src="https://githubusercontent.com" alt="rian" class="avatar">
+        <img id="profile-avatar" alt="rian" class="avatar">
         <div class="name-block">
           <h1>rian</h1>
           <div class="clock" id="live-clock">loading...</div>
@@ -27,7 +27,7 @@
       <p class="bio">hello, look around</p>
       <div class="section-label">contact</div>
       <div class="contact-links">
-        <a href="https://github.com" target="_blank">github</a>
+        <a id="github-link" target="_blank">github</a>
         <a href="mailto:rianalkhalidi@gmail.com">gmail</a>
       </div>
     </div>
@@ -55,8 +55,9 @@
       <div id="project-reader" style="display: none;">
         <a class="back-link" id="close-project">&larr; back to projects</a>
         <div id="project-title" class="page-title" style="margin-bottom: 12px;"></div>
-        <div style="margin-bottom: 24px;">
-          <a id="project-github-btn" href="https://github.com" target="_blank" style="display: inline-block; background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; font-size: 13px; text-decoration: none;">view on github</a>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px;">
+          <a id="project-github-btn" target="_blank" style="display: inline-block; background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; font-size: 13px; text-decoration: none;">view on github</a>
+          <button type="button" id="project-read-more-btn" style="display: none; background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; font-size: 13px; cursor: pointer;">read more</button>
         </div>
 
         <!-- Caesar Cipher Live Demo -->
