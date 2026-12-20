@@ -2,6 +2,7 @@ var USER = 'riaannn';
 var REPO = 'folio';
 var API = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbQ==');
 var DEFAULT_GITHUB = atob('aHR0cHM6Ly9naXRodWIuY29tL3JpYWFubm4vZm9saW8vYmxvYi9tYWluL3Byb2plY3RzL0NhZXNhckNpcGhlci5weQ==');
+var cachedNotes = [];
 
 // 1. Live Clock
 function updateClock() {
@@ -17,21 +18,40 @@ function updateClock() {
 setInterval(updateClock, 1000);
 updateClock();
 
-// 2. Tab Navigation
+// 2. Fetch Profile Avatar & Link Directly from GitHub API
+async function loadProfile() {
+  try {
+    var res = await fetch(API + '/users/' + USER);
+    if (!res.ok) throw new Error();
+    var data = await res.json();
+    document.getElementById('profile-avatar').src = data.avatar_url;
+    document.getElementById('github-link').href = data.html_url;
+  } catch (e) {
+    document.getElementById('profile-avatar').src = atob('aHR0cHM6Ly9hdmF0YXJzLmdpdGh1YnVzZXJjb250ZW50LmNvbS91Lzg5NjA1ODEy');
+    document.getElementById('github-link').href = atob('aHR0cHM6Ly9naXRodWIuY29tL3JpYWFubm4=');
+  }
+}
+
+// 3. Tab Navigation
+function switchTab(target) {
+  document.querySelectorAll('.nav-link, .tab-view').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  var navBtn = document.querySelector('.nav-link[data-target="' + target + '"]');
+  if (navBtn) navBtn.classList.add('active');
+  document.getElementById(target).classList.add('active');
+}
+
 document.querySelectorAll('.nav-link').forEach(function(link) {
   link.addEventListener('click', function() {
-    document.querySelectorAll('.nav-link, .tab-view').forEach(function(el) {
-      el.classList.remove('active');
-    });
-    link.classList.add('active');
     var target = link.dataset.target;
-    document.getElementById(target).classList.add('active');
+    switchTab(target);
     if (target === 'notes') closeNote();
     if (target === 'projects') closeProject();
   });
 });
 
-// 3. Auto-fetch text from /about folder
+// 4. Auto-fetch text from /about folder
 async function loadAbout() {
   var body = document.getElementById('about-body');
   try {
@@ -46,7 +66,7 @@ async function loadAbout() {
   }
 }
 
-// 4. Projects List & Detail Reader
+// 5. Projects List & Detail Reader
 var defaultCard = document.getElementById('default-caesar-card');
 if (defaultCard) {
   defaultCard.onclick = function() {
@@ -71,7 +91,7 @@ async function loadProjects() {
       box.appendChild(card);
     });
   } catch (e) {
-    // Keeps the default CaesarCipher card if API rate limit is hit
+    // Keeps default card if API limit is hit
   }
 }
 
@@ -82,10 +102,25 @@ function openProject(fileName, title, githubUrl) {
   document.getElementById('project-github-btn').href = githubUrl;
 
   var demoBox = document.getElementById('caesar-demo-box');
+  var readMoreBtn = document.getElementById('project-read-more-btn');
+
   if (fileName.toLowerCase().indexOf('caesar') !== -1) {
     demoBox.style.display = 'block';
+    readMoreBtn.style.display = 'inline-block';
+    readMoreBtn.onclick = function() {
+      switchTab('notes');
+      var caesarNote = cachedNotes.find(function(n) {
+        return n.name.toLowerCase().indexOf('caesar') !== -1;
+      });
+      if (caesarNote) {
+        openNote(caesarNote.title, caesarNote.url);
+      } else {
+        openNote('about Caesar Cipher', 'notes/about%20Caesar%20Cipher.txt');
+      }
+    };
   } else {
     demoBox.style.display = 'none';
+    readMoreBtn.style.display = 'none';
   }
 }
 
@@ -95,7 +130,7 @@ function closeProject() {
 }
 document.getElementById('close-project').onclick = closeProject;
 
-// 5. Auto-fetch files from /notes folder
+// 6. Auto-fetch files from /notes folder
 async function loadNotes() {
   var box = document.getElementById('notes-list');
   try {
@@ -103,8 +138,10 @@ async function loadNotes() {
     if (!res.ok) throw new Error();
     var files = await res.json();
     box.innerHTML = '';
+    cachedNotes = [];
     files.forEach(function(f) {
       var title = f.name.replace(/\.[^/.]+$/, '');
+      cachedNotes.push({ name: f.name, title: title, url: f.download_url });
       var card = document.createElement('div');
       card.className = 'item-card clickable';
       card.innerHTML = '<h3>' + title + '</h3><div class="item-meta">' + f.name + '</div>';
@@ -132,7 +169,7 @@ function closeNote() {
 }
 document.getElementById('close-note').onclick = closeNote;
 
-// 6. Interactive Caesar Cipher
+// 7. Interactive Caesar Cipher
 function shiftText(str, shift) {
   return str.split('').map(function(ch) {
     var code = ch.charCodeAt(0);
@@ -172,6 +209,7 @@ function runBrowserCipher() {
 
 document.getElementById('run-cipher-btn').addEventListener('click', runBrowserCipher);
 
+loadProfile();
 loadAbout();
 loadProjects();
 loadNotes();
