@@ -1,6 +1,6 @@
 var USER = 'riaannn';
 var REPO = 'folio';
-var API = 'https://github.com';
+var API = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbQ==');
 
 // 1. Live Clock
 function updateClock() {
