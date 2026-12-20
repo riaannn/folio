@@ -18,7 +18,7 @@
     <!-- HOME TAB -->
     <div id="home" class="tab-view active">
       <div class="header">
-        <img src="https://githubusercontent.com" alt="rian" class="avatar">
+        <img id="profile-avatar" alt="rian" class="avatar">
         <div class="name-block">
           <h1>rian</h1>
           <div class="clock" id="live-clock">loading...</div>
@@ -27,56 +27,52 @@
       <p class="bio">hello, look around</p>
       <div class="section-label">contact</div>
       <div class="contact-links">
-        <a href="https://github.com" target="_blank">github</a>
+        <a id="github-link" target="_blank">github</a>
         <a href="mailto:rianalkhalidi@gmail.com">gmail</a>
       </div>
     </div>
 
-    <!-- ABOUT TAB -->
+    <!-- ABOUT TAB (Fetches from /about folder) -->
     <div id="about" class="tab-view">
       <div class="page-title">about</div>
-      <div class="item-list">
-        <div class="item-card">
-          <h3>academics &amp; focus</h3>
-          <p>high school junior focused on pure mathematics, calculus, and machine learning. currently taking ap calculus ab, ap computer science a, and ap physics 1, with ap calculus bc and ap statistics next.</p>
-          <div class="item-meta">math / cs / ml</div>
-        </div>
-        <div class="item-card">
-          <h3>activities &amp; milestones</h3>
-          <p>competing on science bowl, active in stem club, and peer-tutoring math and science. working toward the honors diploma and scholars of distinction in mathematics.</p>
-          <div class="item-meta">science bowl / stem club / tutoring</div>
-        </div>
-        <div class="item-card">
-          <h3>tools &amp; languages</h3>
-          <p>python, java, html/css/js, and cmu graphics. daily driver on dvorak (with qwerty muscle memory intact).</p>
-          <div class="item-meta">python / java / dvorak</div>
-        </div>
-      </div>
+      <div id="about-body" class="note-content">loading...</div>
     </div>
 
     <!-- PROJECTS TAB -->
     <div id="projects" class="tab-view">
-      <div class="page-title">projects</div>
-      <div class="item-list" id="projects-list"><p class="empty-state">loading...</p></div>
+      <!-- Projects List -->
+      <div id="projects-list-view">
+        <div class="page-title">projects</div>
+        <div class="item-list" id="projects-list"><p class="empty-state">loading...</p></div>
+      </div>
 
-      <!-- Interactive Caesar Cipher Demo -->
-      <div class="item-card" style="margin-top: 24px;">
-        <h3>live demo: caesar cipher</h3>
-        <p style="margin-bottom: 12px;">test encrypt, decrypt, and brute force shifting directly in your browser.</p>
-        
-        <textarea id="cipher-input" rows="2" placeholder="type message here..." style="width: 100%; background: #161b26; color: #c9d1d9; border: 1px solid #30363d; border-radius: 4px; padding: 8px; font-family: monospace; margin-bottom: 10px;"></textarea>
-        
-        <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-          <select id="cipher-mode" style="background: #161b26; color: #c9d1d9; border: 1px solid #30363d; border-radius: 4px; padding: 6px; font-family: monospace;">
-            <option value="encrypt">encrypt</option>
-            <option value="decrypt">decrypt</option>
-            <option value="brute">brute force</option>
-          </select>
-          <input id="cipher-key" type="number" min="1" max="25" value="5" style="width: 70px; background: #161b26; color: #c9d1d9; border: 1px solid #30363d; border-radius: 4px; padding: 6px; font-family: monospace;">
-          <button id="run-cipher-btn" style="background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; cursor: pointer;">run</button>
+      <!-- Project Detail + Live Demo View -->
+      <div id="project-reader" style="display: none;">
+        <a class="back-link" id="close-project">&larr; back to projects</a>
+        <div id="project-title" class="page-title" style="margin-bottom: 12px;"></div>
+        <div style="margin-bottom: 24px;">
+          <a id="project-github-btn" target="_blank" style="display: inline-block; background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; font-size: 13px; text-decoration: none;">view on github</a>
         </div>
 
-        <pre id="cipher-output" style="background: #161b26; border: 1px solid #2b3344; border-radius: 4px; padding: 10px; font-family: monospace; font-size: 13px; color: #58a6ff; white-space: pre-wrap;">output will appear here...</pre>
+        <!-- Caesar Cipher Live Demo -->
+        <div id="caesar-demo-box" class="item-card" style="display: none;">
+          <h3>live demo</h3>
+          <p style="margin-bottom: 12px;">test encrypt, decrypt, and brute force shifting directly in your browser.</p>
+          
+          <textarea id="cipher-input" rows="2" placeholder="type message here..." style="width: 100%; background: #161b26; color: #c9d1d9; border: 1px solid #30363d; border-radius: 4px; padding: 8px; font-family: monospace; margin-bottom: 10px;"></textarea>
+          
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+            <select id="cipher-mode" style="background: #161b26; color: #c9d1d9; border: 1px solid #30363d; border-radius: 4px; padding: 6px; font-family: monospace;">
+              <option value="encrypt">encrypt</option>
+              <option value="decrypt">decrypt</option>
+              <option value="brute">brute force</option>
+            </select>
+            <input id="cipher-key" type="number" min="1" max="25" value="5" style="width: 70px; background: #161b26; color: #c9d1d9; border: 1px solid #30363d; border-radius: 4px; padding: 6px; font-family: monospace;">
+            <button type="button" id="run-cipher-btn" style="background: #21262d; color: #ffffff; border: 1px solid #30363d; border-radius: 4px; padding: 6px 14px; font-family: monospace; cursor: pointer;">run</button>
+          </div>
+
+          <pre id="cipher-output" style="background: #161b26; border: 1px solid #2b3344; border-radius: 4px; padding: 10px; font-family: monospace; font-size: 13px; color: #58a6ff; white-space: pre-wrap;">output will appear here...</pre>
+        </div>
       </div>
     </div>
 
