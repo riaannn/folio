@@ -1,0 +1,62 @@
+about Caesar Cipher
+
+this was a project made for the 2026 AP CSP FRQ, which aided me in getting a 4 on the exam
+
+How does it work?
+
+two alphabet lists are created, one for uppercase and one for lowercase
+other lists store the accepted inputs from a user
+
+the shiftLetter function loops through the given list of letters, setting the variable character_index 
+equal to the position of the given letter in the alphabet.
+
+this means the character_index variable will be set to an int value 0-25
+
+then the indexes of the letter list get added on to by a shift value (key from 1-25)
+
+so a character_index of 1 alongside a shift of 2 would give you 3, 3 mod 26 remains three
+assuming i = 0 and we are checking the first letter, the first letter of the letter list will be set equal to
+alphabet_1[3], which is the fourth letter of the alphabet (since indexing begins at zero)
+
+if you have a character_index value of 20 and attempt to shift by 24, the values get added up, becoming 44.
+the alphabet only goes up to 26 however, so we run the modulo function to ensure that values stay within the length of the alphabet.
+44%26 = 18
+alphabet_1[18] = 19th letter of the alphabet (which is S)
+
+
+Test Scenario:
+a user attempts to encrypt "hello" using a key of 5
+
+the user provides their text, "hello"
+
+we run list(text) which transforms the string into a list of each individual character
+
+the user provided their key = 5, we now have both parameters needed for our shiftLetter function
+
+the for loop inside the shiftLetter function then initiates upon being called, shifting each letter of "hello" by five, turning "hello" into "mjqqt"
+
+h -> m
+e -> j
+l -> q
+l -> q
+o -> t
+
+if the user wanted to decrypt this "mjqqt" back into "hello" then the code runs the same procedures from before, except it now multiplies the key number by negative one
+this means a shift of five to the right becomes a shift of five to the left
+in the for loop of the shiftLetter function, it is now subtracting rather than adding
+this reverses the previous operation, turning "mjqqt" into "hello"
+
+m -> h
+j -> e
+q -> l
+q -> l
+t -> o
+
+lets say the user wants to challenge his friend in decrypting this "mjqqt" back into an actual word
+the issue is, the user does not give his friend the key he used to encrypt it, this would mean the user's friend would have to test each individual key one by one until he finds a match
+
+this is why brute decrypt is an option
+
+brute decrypt works just about the same as encrypt and decrypt, except rather than asking for a key, it runs two separate for loops, one for the first half of the alphabet (to format the CMU label text cleanly) and one for the second half of the alphabet, replacing the shift variable not with the user's key, but with the iteration variable times negative one (-i because it is brute decrypting)
+
+the code then prints and labels for each key, allowing the user's friend to correctly determine the hidden key number as five, as it is the only one that shifts the letters of "mjqqt" in such a way that it produces a real English word.
