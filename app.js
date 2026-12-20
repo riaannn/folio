@@ -1,12 +1,7 @@
 var USER = 'riaannn';
 var REPO = 'folio';
 var API = atob('aHR0cHM6Ly9hcGkuZ2l0aHViLmNvbQ==');
-var WEB = atob('aHR0cHM6Ly9naXRodWIuY29t');
-var AVATAR = atob('aHR0cHM6Ly9hdmF0YXJzLmdpdGh1YnVzZXJjb250ZW50LmNvbS91Lzg5NjA1ODEyP3Y9NA==');
-
-// Set avatar & profile link safely
-document.getElementById('profile-avatar').src = AVATAR;
-document.getElementById('github-link').href = WEB + '/' + USER;
+var DEFAULT_GITHUB = atob('aHR0cHM6Ly9naXRodWIuY29tL3JpYWFubm4vZm9saW8vYmxvYi9tYWluL3Byb2plY3RzL0NhZXNhckNpcGhlci5weQ==');
 
 // 1. Live Clock
 function updateClock() {
@@ -51,13 +46,21 @@ async function loadAbout() {
   }
 }
 
-// 4. Auto-fetch files from /projects folder
+// 4. Projects List & Detail Reader
+var defaultCard = document.getElementById('default-caesar-card');
+if (defaultCard) {
+  defaultCard.onclick = function() {
+    openProject('CaesarCipher.py', 'CaesarCipher', DEFAULT_GITHUB);
+  };
+}
+
 async function loadProjects() {
   var box = document.getElementById('projects-list');
   try {
     var res = await fetch(API + '/repos/' + USER + '/' + REPO + '/contents/projects');
     if (!res.ok) throw new Error();
     var files = await res.json();
+    if (!files.length) return;
     box.innerHTML = '';
     files.forEach(function(f) {
       var title = f.name.replace(/\.[^/.]+$/, '');
@@ -68,7 +71,7 @@ async function loadProjects() {
       box.appendChild(card);
     });
   } catch (e) {
-    box.innerHTML = '<p class="empty-state">could not load projects.</p>';
+    // Keeps the default CaesarCipher card if API rate limit is hit
   }
 }
 
